@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NTI Tax Invoice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px;
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .logo {
+      width: 120px;
+      height: auto;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0;
+    }
+    .tax-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+    .small-text {
+      font-size: 11px;
+      color: #555;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: bold;
+      margin: 10px 0 4px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 2px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .col {
+      flex: 1;
+      min-width: 45%;
+    }
+    label {
+      font-size: 11px;
+      display: block;
+      margin-bottom: 2px;
+    }
+    input {
+      width: 100%;
+      padding: 6px;
+      font-size: 12px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 4px;
+      text-align: center;
+      vertical-align: top;
+    }
+    th {
+      background: #f0f0f0;
+    }
+    .item-desc {
+      white-space: normal;
+      word-wrap: break-word;
+    }
+    .summary-box {
+      border: 1px solid #ddd;
+      padding: 6px;
+      margin-bottom: 8px;
+      background: #fafafa;
+      font-size: 12px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .btn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    button {
+      flex: 1;
+      padding: 8px;
+      font-size: 12px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn-pdf { background: #007bff; }
+    .btn-whatsapp { background: #25d366; }
+    .btn-email { background: #ff9800; }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .container {
+        box-shadow: none;
+        max-width: 100%;
+      }
+      .btn-bar {
+        display: none;
+      }
+      .logo {
+        width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="invoice">
+  <div class="header">
+    <img src="logo.png" class="logo" alt="NTI Logo" />
+    <h1>NTI ELECTRICAL & AUTOMATION</h1>
+    <div class="small-text">
+      IPA No: 1-113058 · IRC TIN No: 500752885<br/>
+      Omo Village, Kavieng, New Ireland Province<br/>
+      Phone: +675 82451705 / 78543785 · E: nti.electrical22@gmail.com
+    </div>
+
+    <!-- TAX INVOICE moved here -->
+    <div class="tax-title">TAX INVOICE</div>
+  </div>
+
+  <!-- Invoice details -->
+  <div class="section-title">Invoice Details</div>
+  <div class="row">
+    <div class="col">
+      <label>Invoice Number</label>
+      <input type="text" id="invoiceNumber" value="202622" />
+    </div>
+    <div class="col">
+      <label>Issue Date</label>
+      <input type="date" id="issueDate" />
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <label>Due Date</label>
+      <input type="date" id="dueDate" />
+    </div>
+  </div>
+
+  <!-- Bill to -->
+  <div class="section-title">Bill To</div>
+  <div class="row">
+    <div class="col">
+      <label>Client / Organisation</label>
+      <input type="text" id="clientName" value="The Events Committee - NIPG" />
+    </div>
+    <div class="col">
+      <label>Address</label>
+      <input type="text" id="clientDept" value="Office of the Governor" />
+    </div>
+  </div>
+
+  <!-- Items -->
+  <div class="section-title">Invoice Items</div>
+  <table id="itemsTable">
+    <thead>
+      <tr>
+        <th style="width: 45px;">ID</th>
+        <th style="width: 50%;">Description</th>
+        <th style="width: 55px;">Units</th>
+        <th style="width: 65px;">Unit (K)</th>
+        <th style="width: 80px;">Amount (K)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- 4 item lines -->
+      <tr>
+        <td><input type="text" value="1" class="item-id" /></td>
+        <td><input type="text" value="Truck engagement for cultural show venue preparation works" class="item-desc" /></td>
+        <td><input type="number" min="0" step="0.01" value="8" class="item-units" /></td>
+        <td><input type="number" min="0" step="0.01" value="800" class="item-unitprice" /></td>
+        <td class="item-amount">K6400.00</td>
+      </tr>
+
+      <tr>
+        <td><input type="text" class="item-id" /></td>
+        <td><input type="text" class="item-desc" /></td>
+        <td><input type="number" min="0" step="0.01" value="0" class="item-units" /></td>
+        <td><input type="number" min="0" step="0.01" value="0" class="item-unitprice" /></td>
+        <td class="item-amount">K0.00</td>
+      </tr>
+
+      <tr>
+        <td><input type="text" class="item-id" /></td>
+        <td><input type="text" class="item-desc" /></td>
+        <td><input type="number" min="0" step="0.01" value="0" class="item-units" /></td>
+        <td><input type="number" min="0" step="0.01" value="0" class="item-unitprice" /></td>
+        <td class="item-amount">K0.00</td>
+      </tr>
+
+      <tr>
+        <td><input type="text" class="item-id" /></td>
+        <td><input type="text" class="item-desc" /></td>
+        <td><input type="number" min="0" step="0.01" value="0" class="item-units" /></td>
+        <td><input type="number" min="0" step="0.01" value="0" class="item-unitprice" /></td>
+        <td class="item-amount">K0.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Totals -->
+  <div class="section-title">Totals</div>
+  <div class="summary-box">
+    <div class="summary-row">
+      <span>Subtotal (exc. tax):</span>
+      <span>K <span id="subtotal">6400.00</span></span>
+    </div>
+
+    <div class="summary-row">
+      <span>Tax (10%):</span>
+      <input type="number" id="taxInput" value="640.00" step="0.01" style="width: 80px;" />
+    </div>
+
+    <div class="summary-row">
+      <strong>Total Amount (inc. tax):</strong>
+      <strong>K <span id="total">7040.00</span></strong>
+    </div>
+
+    <div class="summary-row">
+      <span>Total Paid:</span>
+      <span>K <span id="paid">0.00</span></span>
+    </div>
+
+    <div class="summary-row">
+      <strong>Balance Due:</strong>
+      <strong>K <span id="balance">7040.00</span></strong>
+    </div>
+  </div>
+
+  <!-- Payment instructions -->
+  <div class="section-title">Payment Instructions</div>
+  <div class="small-text">
+    Bank: BANK OF SOUTH PACIFIC (BSP)<br/>
+    Account Name: NTI ELECTRICAL & AUTOMATION<br/>
+    Account Number: 0000142762<br/>
+    BSB: 088302 (Kavieng Branch)
+  </div>
+
+  <!-- Actions -->
+  <div class="btn-bar">
+    <button class="btn-pdf" onclick="saveAsPDF()">Save as PDF</button>
+    <button class="btn-whatsapp" onclick="sendWhatsApp()">Send via WhatsApp</button>
+    <button class="btn-email" onclick="sendEmail()">Send via Email</button>
+  </div>
+</div>
+
+<script>
+  function updateInvoiceTotals() {
+    const rows = document.querySelectorAll('#itemsTable tbody tr');
+    let subtotal = 0;
+
+    rows.forEach(row => {
+      const units = parseFloat(row.querySelector('.item-units').value || 0);
+      const unitPrice = parseFloat(row.querySelector('.item-unitprice').value || 0);
+      const amount = units * unitPrice;
+      subtotal += amount;
+      row.querySelector('.item-amount').textContent = 'K' + amount.toFixed(2);
+    });
+
+    // Auto-calc tax (10%) unless user sets to 0
+    const autoTax = subtotal * 0.10;
+    const taxField = document.getElementById('taxInput');
+
+    if (parseFloat(taxField.value) !== 0) {
+      taxField.value = autoTax.toFixed(2);
+    }
+
+    const tax = parseFloat(taxField.value || 0);
+    const total = subtotal + tax;
+    const paid = parseFloat(document.getElementById('paid').textContent || 0);
+    const balance = total - paid;
+
+    document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+    document.getElementById('total').textContent = total.toFixed(2);
+    document.getElementById('balance').textContent = balance.toFixed(2);
+  }
+
+  document.querySelectorAll('.item-units, .item-unitprice, #taxInput')
+    .forEach(input => input.addEventListener('input', updateInvoiceTotals));
+
+  function saveAsPDF() {
+    window.print();
+  }
+
+  function buildInvoiceText() {
+    const invNum = document.getElementById('invoiceNumber').value || '';
+    const issueDate = document.getElementById('issueDate').value || '';
+    const dueDate = document.getElementById('dueDate').value || '';
+    const clientName = document.getElementById('clientName').value || '';
+    const clientDept = document.getElementById('clientDept').value || '';
+    const subtotal = document.getElementById('subtotal').textContent;
+    const tax = document.getElementById('taxInput').value;
+    const total = document.getElementById('total').textContent;
+    const paid = document.getElementById('paid').textContent;
+    const balance = document.getElementById('balance').textContent;
+
+    let text = '';
+    text += 'NTI ELECTRICAL & AUTOMATION - TAX INVOICE\n\n';
+    text += 'Invoice Number: ' + invNum + '\n';
+    text += 'Issue Date: ' + issueDate + '\n';
+    text += 'Due Date: ' + dueDate + '\n\n';
+    text += 'Bill To: ' + clientName + '\n';
+    text += clientDept + '\n\n';
+
+    text += 'Items:\n';
+    const rows = document.querySelectorAll('#itemsTable tbody tr');
+    rows.forEach(row => {
+      const id = row.querySelector('.item-id').value || '';
+      const desc = row.querySelector('.item-desc').value || '';
+      const units = row.querySelector('.item-units').value || '0';
+      const unitPrice = row.querySelector('.item-unitprice').value || '0';
+      const amount = row.querySelector('.item-amount').textContent || 'K0.00';
+      if (desc.trim() !== '' || parseFloat(units) > 0 || parseFloat(unitPrice) > 0) {
+        text += '- Item ' + id + ': ' + desc + ' | ' + units + ' units @ K' + unitPrice + ' = ' + amount + '\n';
+      }
+    });
+
+    text += '\nSubtotal (exc. tax): K' + subtotal + '\n';
+    text += 'Tax (10%): K' + tax + '\n';
+    text += 'Total Amount (inc. tax): K' + total + '\n';
+    text += 'Total Paid: K' + paid + '\n';
+    text += 'Balance Due: K' + balance + '\n\n';
+
+    text += 'Payment Instructions:\n';
+    text += 'Bank: BSP\n';
+    text += 'Account Name: NTI ELECTRICAL & AUTOMATION\n';
+    text += 'Account Number: 0000142762\n';
+    text += 'BSB: 088302 (Kavieng Branch)\n';
+
+    return text;
+  }
+
+  function sendWhatsApp() {
+    const summary = buildInvoiceText();
+    const encoded = encodeURIComponent(summary);
+    const url = 'https://wa.me/?text=' + encoded;
+    window.open(url, '_blank');
+  }
+
+  function sendEmail() {
+    const summary = buildInvoiceText();
+    const subject = encodeURIComponent('NTI Tax Invoice');
+    const body = encodeURIComponent(summary);
+    const mailto = 'mailto:?subject=' + subject + '&body=' + body;
+    window.location.href = mailto;
+  }
+
+  updateInvoiceTotals();
+</script>
+</body>
+</html>
